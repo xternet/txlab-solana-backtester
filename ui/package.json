@@ -1,0 +1,27 @@
+{
+  "name": "txlab-backtester-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1",
+    "build": "vite build",
+    "start": "bun build/index.js",
+    "check": "svelte-kit sync && svelte-check --tsconfig tsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "5.5.4",
+    "@sveltejs/kit": "2.70.3",
+    "@sveltejs/vite-plugin-svelte": "5.1.1",
+    "@types/node": "22.18.6",
+    "playwright": "1.63.0",
+    "svelte": "5.57.1",
+    "svelte-check": "4.4.5",
+    "typescript": "5.9.3",
+    "vite": "6.4.3"
+  },
+  "dependencies": {
+    "lightweight-charts": "5.4.0",
+    "lightweight-charts-drawing": "0.11.2",
+    "txlab-kit": "file:../vendor/txlab-kit-0.7.8.tgz"
+  }
+}

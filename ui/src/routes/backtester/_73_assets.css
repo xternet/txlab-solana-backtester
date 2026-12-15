@@ -1,0 +1,63 @@
+[data-backtester-form] .asset-picker.studio-assets {
+ & {overflow:hidden;font-size:13px;gap:10px}
+ .asset-tools,.bar,.options>div,.categories {display:flex;align-items:center;gap:8px}
+ button,select,input:not([type=checkbox]) {color:inherit;font:inherit;background:var(--tx-control);border:1px solid var(--tx-line);border-radius:6px;padding:8px;min-width:0}
+ button {cursor:pointer}
+ button:hover,button[aria-pressed=true]{border-color:var(--tx-accent)}
+ button[aria-pressed=true],.apply {background:var(--tx-text);color:var(--tx-background)}
+ .asset-tools input{flex:1}
+ .scroll,.sheet {flex:1;min-height:0}
+ .scroll th:first-child {width:56%}
+ .scroll th:nth-child(2){width:28%}
+ .scroll th:last-child {width:16%}
+ .scroll td {padding:8px 4px}
+ .scroll .coin {gap:6px}
+ .scroll thead th:nth-child(2):has(+th:last-child){width:calc(30% + 6px)}
+ .scroll thead th:first-child:has(+th+th:last-child){width:auto}
+ .metric {display:flex;align-items:center;justify-content:flex-end;white-space:nowrap}
+ .metric button {width:auto;padding:2px;font-size:11px;background:none;border:0}
+ .metric .hint span {left:auto;right:0;transform:none;white-space:normal}
+ .metric .hint:focus span {display:block}
+ .coin .token-name small{font-size:11px;white-space:nowrap}
+ .sheet {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+ .bar {font-size:12px;gap:6px;border-top:1px solid var(--tx-line);padding-top:6px}
+ .bar>:first-child {margin-right:auto}
+ .bar button,.hint {background:none;border-color:transparent;padding:4px 6px}
+ .bar strong {font-size:15px}
+ .options {overflow:auto;scrollbar-width:thin;padding-right:3px}
+ .options>div {margin-bottom:8px;gap:4px}
+ .options>div>:last-child {width:34%;margin-left:auto;box-sizing:border-box}
+ .categories {flex:none;flex-wrap:wrap;gap:5px;max-height:30dvh;overflow-y:auto;scrollbar-width:thin}
+ .categories button {font-size:12px;padding:4px 7px;white-space:nowrap}
+ section small {opacity:.78;font-size:11px}
+ .apply {width:48%;justify-self:center;font-weight:600}
+ .hint {color:var(--tx-muted);padding:2px;position:relative}
+ .hint span {display:none;position:absolute;top:100%;left:50%;transform:translateX(-45%);width:170px;padding:8px;background:var(--tx-control);color:var(--tx-text);border:1px solid var(--tx-line);border-radius:6px;z-index:2;line-height:1.4;text-align:left;font-size:12px}
+ .hint:is(:hover,:focus-visible) span {display:block}
+ .options>div:first-child .hint span {left:0;transform:none}
+ @container (max-width:350px){.options>div{font-size:12px}.coin .avatar{width:19px;height:19px}.scroll .coin{gap:4px}}
+}
+[data-backtester-form] .asset-dialog {
+ >button.done {align-self:center;flex:none;width:48%;padding:9px;font:inherit;font-weight:600;background:color-mix(in srgb,var(--tx-accent) 88%,var(--tx-background));color:var(--tx-background);border:0;border-radius:6px}
+ &:has(.sheet)>button.done {display:none}
+ .studio-assets {
+  .selection {flex:none;gap:4px;padding-top:7px;min-height:26px;font-variant-numeric:tabular-nums}
+  .selection>:first-child {margin:0;color:var(--tx-text)}
+  .selection>:first-child[aria-pressed=true] {color:var(--tx-background)}
+  .selection>:first-child:disabled {opacity:1;color:var(--tx-muted)}
+  .selection .clear,nav {color:var(--tx-muted)}
+  nav {display:flex;align-items:center;margin-left:auto;gap:6px}
+  nav button {font-size:18px;line-height:1;padding:2px 7px}
+  .options>div>.age-input,.percent {display:flex;align-items:center;gap:4px}
+  .options>div>.age-input {width:60%;max-width:235px}
+  .age-input input,.percent input {flex:1;width:0}
+  .age-input select {padding-inline:4px}
+  .age-input select:last-child {width:76px}
+  .options>div>.percent {position:relative}
+  .percent input {padding-right:22px}
+  .percent input,.percent:after {font-size:13px}
+  .percent:after {content:'%';position:absolute;right:7px;pointer-events:none}
+  .options input::-webkit-inner-spin-button {display:none}
+  @container(max-width:350px){.options>div>.age-input{width:78%}.options>div:has(.percent){flex-wrap:wrap}.options>div>.percent{min-width:110px}}
+ }
+}

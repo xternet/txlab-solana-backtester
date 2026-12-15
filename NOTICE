@@ -1,0 +1,10 @@
+TxLab Backtester, copyright 2026 the TxLab contributors. Apache-2.0.
+TxLab Kit 0.7.8 is included as a source subset with its license and notice.
+CoinGecko supplies market data on the hosted site. No market data license is granted.
+The offline example generates synthetic candles. Data by CoinGecko API on the hosted service.
+SVM Replay is a separate pre-existing project.
+The CoinGecko name and logo belong to CoinGecko and are used for attribution.
+https://brand.coingecko.com/
+TxLab Kit vendor/txlab-kit-0.7.8.tgz SHA256 665d6dfaefe551f788124320b147b648fe03caa538197db7302e2420c66fbd1c
+Inter Variable is distributed under the SIL Open Font License 1.1.
+See ui/src/routes/backtester/_54_inter_ofl.txt.

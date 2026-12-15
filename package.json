@@ -1,0 +1,21 @@
+{
+  "name": "txlab-backtester",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "bun test ./tests && bun test ./src/_3_engine/tests.ts && bun test src/_4_replay/tests src/_5_demo/tests",
+    "verify": "bun examples/verify/index.ts",
+    "market": "bun examples/market/index.ts",
+    "hosted": "cd ui && TXLAB_HOSTED=1 bun run dev",
+    "demo": "cd ui && bun run dev"
+  },
+  "dependencies": {
+    "txlab-kit": "file:vendor/txlab-kit-0.7.8.tgz",
+    "@solana/web3.js": "1.98.4"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "typescript": "5.9.3"
+  }
+}

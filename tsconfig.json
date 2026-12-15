@@ -1,0 +1,5 @@
+{
+  "extends": "txlab-kit/tsconfig.json",
+  "compilerOptions": { "types": ["bun"] },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "examples/**/*.ts"]
+}

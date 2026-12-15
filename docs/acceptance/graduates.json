@@ -1,0 +1,37 @@
+{
+  "schema": "txlab-backtester/strategy-v2",
+  "start": 1794614400,
+  "end": 1797206400,
+  "verify": false,
+  "filters": {
+    "includeDead": true,
+    "volumeRank": "daily",
+    "basket": {
+      "categories": [
+        "Pump post-grad"
+      ],
+      "age": "",
+      "minimum": 0,
+      "percent": 0,
+      "except": [],
+      "search": ""
+    }
+  },
+  "strategy": {
+    "start": 1794614400,
+    "end": 1797206400,
+    "interval": 86400,
+    "initialCashUsd": 1000,
+    "sizeUsd": 25,
+    "feeBps": 30,
+    "slippageBps": 100,
+    "autoSlippage": true,
+    "universe": {
+      "includeDead": true
+    },
+    "entry": [],
+    "exit": {},
+    "entryFormula": "change(close, 3) > 1",
+    "exitFormula": "bars_held >= 1"
+  }
+}

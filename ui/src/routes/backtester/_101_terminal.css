@@ -1,0 +1,89 @@
+/* Terminal design rules, Trading content only.
+   Black canvas, neutral controls, white active state, financial colors for direction.
+   One compact toolbar, shared 1px dividers, flat panels, 4px controls, tabular figures. */
+html[data-trading-design=terminal]:root{
+ --tx-background:#000000;--tx-surface:#09090a;--tx-control:#151517;--tx-text:#eeeeef;--tx-muted:#a1a1a7;
+ --tx-accent:#ffffff;--tx-line:#29292c;--tx-table-line:#202023;--tx-hover:#1b1b1e;--tx-selected:#242427;
+ --tx-radius-panel:0px;--tx-radius-control:4px;
+ background:var(--tx-background);color:var(--tx-text);
+ &[data-theme=light]{
+  --tx-background:#ffffff;--tx-surface:#fafafa;--tx-control:#f1f1f3;--tx-text:#161618;--tx-muted:#606067;
+  --tx-accent:#101011;--tx-line:#d8d8dd;--tx-table-line:#e4e4e8;--tx-hover:#ededee;--tx-selected:#dedee1;
+ }
+ main[data-backtester-form]{
+  padding:0;gap:0;letter-spacing:normal;font-variant-numeric:tabular-nums slashed-zero;
+  .mode{box-sizing:border-box;padding-block:6px;padding-left:13px;border-bottom:1px solid var(--tx-line);gap:3px;min-height:51px}
+  .mode h1{font-size:16px;font-weight:600;letter-spacing:-.03em}
+  .mode button,.runs .tab{border-radius:4px;background:none;border-color:transparent}
+  .mode button:hover,.runs .tab:hover{background:var(--tx-hover)}
+  .mode button[aria-pressed=true],.runs .tab.active{background:var(--tx-selected);color:var(--tx-accent)}
+  .runs .child,.summary .child,.builder .child{color:var(--tx-muted)}
+  .work-main,.sample-result,.result,.compact-strategy,[data-sample]{gap:0}
+  .summary{font-size:12px}
+  .summary header,.summary .inputs,.summary .interval-bar{padding-inline:13px}
+  .summary header{padding-top:7px;gap:8px;font-size:12px}
+  .summary header strong{font-size:14px;font-weight:550;letter-spacing:-.01em}
+  .summary header small,.summary .check{font-size:11px;border-radius:4px;background:var(--tx-control);color:var(--tx-text);border-color:var(--tx-line)}
+  .summary .inputs{margin:4px 0 8px;gap:4px 16px;font-size:11px}
+  .summary .metrics{padding:10px 13px;background:none;border:solid var(--tx-line);border-width:1px 0;border-radius:0;gap:10px 5px}
+  .metrics dl{gap:3px;font-size:11px;align-content:center}
+  .metrics dl+dl{border-left:1px solid var(--tx-line);padding-left:clamp(6px,1.3cqw,20px)}
+  .metrics dl dd:first-of-type{font-size:clamp(16px,2.4cqw,24px);font-weight:550;letter-spacing:-.035em}
+  .metrics dl.primary dd:first-of-type{font-size:clamp(19px,3cqw,30px);font-weight:600}
+  .metrics dd.sub{font-size:11px}
+  .interval-bar{margin:0;padding-block:5px}
+  .interval-bar b{font-size:12px;font-weight:550}
+  .interval-bar span{color:var(--tx-muted);font-size:11px}
+  .interval-bar button{font-weight:450;border-radius:4px}
+  .work-main .pane,.work-main .fills{border-radius:0;border:0;border-top:1px solid var(--tx-line)}
+  .fills{padding:4px 10px 0}
+  .fills td,.fills th{border-color:var(--tx-table-line)}
+  .fills thead th{background:var(--tx-control)}
+  footer{border-top:1px solid var(--tx-line);padding:5px 12px;font-size:10px}
+  aside.strategy{background:var(--tx-background);color:var(--tx-text);border:0;border-radius:0;gap:8px;padding:12px}
+  .fresh aside.strategy{border:1px solid var(--tx-line);background:var(--tx-surface);border-radius:9px;box-shadow:0 12px 50px #0004;backdrop-filter:none}
+  .fresh .work-main{opacity:.28;filter:grayscale(1)}
+  .strategy-head h2{font-weight:600;font-size:15px}
+  aside.strategy .toolbar{padding-top:10px}
+  aside.strategy .toolbar button.run{font-weight:600;border-radius:4px;height:34px}
+  .strategy :is(button,input,select,.field,.reserve,.pickrow,.tabs,.rule,.code,.choices){border-radius:4px}
+  .strategy :is(.field,.reserve,.compact>label input,.code,.choices,.pickrow,.tabs[role=tablist]:has(+.strategy-body),.formula .menu){background:var(--tx-control);color:var(--tx-text);border-color:var(--tx-line)}
+  .strategy :is(.control,.oosline,.compact>label,.field input,.reserve input,.rule strong,.pickrow b){color:var(--tx-text)}
+  .strategy :is(.field:focus-within,.reserve:focus-within){border-color:var(--tx-muted)}
+  .strategy :is(.units,.reserve) button[aria-pressed=true],.strategy .strategy-pane .tabs button[aria-selected=true],.builder .branch .pickrow.selected{background:var(--tx-selected);color:var(--tx-text)}
+  .strategy .rule{background:none;border:0;border-bottom:1px solid var(--tx-table-line);padding:5px 0;min-height:38px;border-radius:0}
+  .strategy .rule :is(input[type=number],select){background:var(--tx-control);border-color:var(--tx-line)}
+  .strategy .builder{gap:5px}
+  .strategy :is(.section,fieldset,.branch,.branch .pickrow:before){border-color:var(--tx-line)}
+  .strategy .branch .pickrow:before{background:var(--tx-line)}
+  .strategy .timeline i{box-shadow:0 0 0 3px color-mix(in srgb,var(--tx-text) 10%,transparent)}
+  .strategy .builder .choices .pickrow:hover{background:var(--tx-hover)}
+  .strategy .buy,.strategy .sell{font-weight:550}
+  .strategy .tabs button,.strategy .pickrow{font-size:12px}
+  .compact-strategy:not(.fresh) .workspace>button.side{background:linear-gradient(to right,transparent 5px,var(--tx-line) 5px 6px,transparent 6px)}
+  .compact-strategy:not(.fresh) .workspace>button.side:before{width:2px;height:25px}
+  @media(max-width:720px){.mode{padding:5px 9px}.summary .inputs{gap:3px 12px}.summary .interval-bar{padding-inline:7px}.metrics dl:nth-child(4){border:none;padding-left:0}.strategy.sheet{border-top:1px solid var(--tx-line)}}
+ }
+}
+html[data-trading-design=terminal] main[data-backtester-form] {
+ .summary header strong{display:none}
+ .summary header{padding:0;display:inline-flex;margin:6px 0 6px 13px;vertical-align:middle}
+ .summary .inputs{display:inline-flex;margin:4px 0;vertical-align:middle;line-height:1.55}
+ .pane:has([data-mode=portfolio]) .series-labels>span:first-child{display:none}
+ .builder .rule.limit input[type=range]{height:14px}
+ .strategy .rule.limit{gap:5px}
+ .mode h1{letter-spacing:-.02em}
+}
+html[data-trading-design=terminal][data-theme=light] main[data-backtester-form]{
+ .summary .gain{--tone:#007b62}
+ .strategy .buy,.fills .up{color:#007b62}
+ .summary .loss{--tone:#c42945}
+ .summary .red,.strategy .sell,.fills .down{color:#c42945}
+}
+html[data-trading-design=terminal] main[data-backtester-form]{
+ .compact-strategy>.phone-strategy{background:var(--tx-control);border:0;border-bottom:1px solid var(--tx-line);font-weight:550;padding:7px}
+ .strategy [role=tab]{border-radius:0}
+ .strategy .strategy-pane [role=tab]{border-radius:4px}
+ .strategy .field input:focus-visible,.strategy .reserve input:focus-visible{outline:1px solid var(--tx-muted)}
+ @media(max-width:720px){.fresh aside.strategy{border-inline:0;border-radius:0}}
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "txlab-backtester/strategy-v2",
+  "start": 1795651200,
+  "end": 1796169600,
+  "verify": false,
+  "filters": {
+    "includeDead": true,
+    "poolAddresses": [
+      "6Lk5AZYQ9TkvqMzAc6YQ2RwWSg46RzuN3enqu6g6xQAE"
+    ]
+  },
+  "strategy": {
+    "start": 1795651200,
+    "end": 1796169600,
+    "interval": 3600,
+    "initialCashUsd": 1000,
+    "sizePct": 2,
+    "sizeUsd": 20,
+    "feeBps": 30,
+    "slippageBps": 100,
+    "autoSlippage": true,
+    "universe": {
+      "includeDead": true
+    },
+    "entry": [],
+    "exit": {},
+    "entryFormula": "close > 0",
+    "exitFormula": "bars_held >= 1"
+  }
+}
